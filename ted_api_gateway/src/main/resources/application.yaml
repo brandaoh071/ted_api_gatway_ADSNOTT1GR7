@@ -13,30 +13,44 @@ spring:
               uri: lb://ms-identidade
               predicates:
                 - Path=/api/auth/**, /api/usuarios/**
+              filters:
+                - RemoveRequestHeader=Origin # CORS só no gateway; evita header duplicado
             - id: estrutura
-              uri: lb://ms-estrutura
+              uri: ${MS_ESTRUTURA_URI:lb://ms-estrutura}
               predicates:
                 - Path=/api/ies/**, /api/cursos/**, /api/centros-academicos/**
+              filters:
+                - RemoveRequestHeader=Origin # CORS só no gateway; evita header duplicado
             - id: disciplinas
-              uri: lb://ms-disciplinas
+              uri: ${MS_DISCIPLINAS_URI:lb://ms-disciplinas}
               predicates:
                 - Path=/api/disciplinas/**
+              filters:
+                - RemoveRequestHeader=Origin # CORS só no gateway; evita header duplicado
             - id: pessoas
-              uri: lb://ms-pessoas
+              uri: ${MS_PESSOAS_URI:lb://ms-pessoas}
               predicates:
                 - Path=/api/docentes/**, /api/discentes/**
+              filters:
+                - RemoveRequestHeader=Origin # CORS só no gateway; evita header duplicado
             - id: auditoria
-              uri: lb://ms-auditoria
+              uri: ${MS_AUDITORIA_URI:lb://ms-auditoria}
               predicates:
                 - Path=/api/auditoria/**
+              filters:
+                - RemoveRequestHeader=Origin # CORS só no gateway; evita header duplicado
             - id: solicitacoes
               uri: lb://ms-solicitacoes
               predicates:
                 - Path=/api/solicitacoes/**
+              filters:
+                - RemoveRequestHeader=Origin # CORS só no gateway; evita header duplicado
             - id: relatorios
-              uri: lb://ms-relatorios
+              uri: ${MS_RELATORIOS_URI:lb://ms-relatorios}
               predicates:
                 - Path=/api/relatorios/**
+              filters:
+                - RemoveRequestHeader=Origin # CORS só no gateway; evita header duplicado
 
 eureka:
   client:
